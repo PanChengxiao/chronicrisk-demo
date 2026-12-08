@@ -1,0 +1,7 @@
+# Streamlit Community Cloud 用：只装公网页面必需的四个库
+# 不装 xgboost / matplotlib —— 候选模型会自动降为 LR + RF（本项目两个病种选出来的
+# 主模型本来就是 RF 和 LR，所以线上结果与本地三模型横评一致），构建更快、更稳。
+streamlit>=1.30,<2
+scikit-learn>=1.4,<2
+pandas>=2.0,<4
+numpy>=1.26,<3

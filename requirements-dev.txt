@@ -1,0 +1,5 @@
+# 本地完整环境：三模型横评 + 出图
+-r requirements.txt
+xgboost>=2.0
+matplotlib>=3.8
+joblib>=1.3
