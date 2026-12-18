@@ -1,0 +1,329 @@
+{
+  "aligned": {
+    "threshold": 0.3816,
+    "calibrated": true,
+    "train_prevalence": 0.457,
+    "centers": {
+      "hungarian": {
+        "roc_auc": 0.869,
+        "pr_auc": 0.8171,
+        "accuracy": 0.6871,
+        "precision": 0.5407,
+        "recall": 0.8774,
+        "f1": 0.6691,
+        "threshold": 0.3816,
+        "n": 294,
+        "n_pos": 106,
+        "confusion": {
+          "tn": 109,
+          "fp": 79,
+          "fn": 13,
+          "tp": 93
+        },
+        "missed_cases": 13,
+        "brier": 0.1505,
+        "ece": 0.1503,
+        "center": "Hungarian",
+        "pos_rate": 0.3605,
+        "mean_pred": 0.4536,
+        "spec_at_sens90": 0.5213,
+        "sens_at_spec90": 0.6981,
+        "net_benefit": 0.1505,
+        "n_missing_ca": 291,
+        "n_missing_thal": 266
+      },
+      "switzerland": {
+        "roc_auc": 0.6522,
+        "pr_auc": 0.9606,
+        "accuracy": 0.7398,
+        "precision": 0.9462,
+        "recall": 0.7652,
+        "f1": 0.8462,
+        "threshold": 0.3816,
+        "n": 123,
+        "n_pos": 115,
+        "confusion": {
+          "tn": 3,
+          "fp": 5,
+          "fn": 27,
+          "tp": 88
+        },
+        "missed_cases": 27,
+        "brier": 0.2381,
+        "ece": 0.3902,
+        "center": "Switzerland",
+        "pos_rate": 0.935,
+        "mean_pred": 0.5448,
+        "spec_at_sens90": 0.375,
+        "sens_at_spec90": 0.1304,
+        "net_benefit": 0.6904,
+        "n_missing_ca": 118,
+        "n_missing_thal": 52
+      },
+      "va": {
+        "roc_auc": 0.6832,
+        "pr_auc": 0.8637,
+        "accuracy": 0.73,
+        "precision": 0.7596,
+        "recall": 0.9329,
+        "f1": 0.8373,
+        "threshold": 0.3816,
+        "n": 200,
+        "n_pos": 149,
+        "confusion": {
+          "tn": 7,
+          "fp": 44,
+          "fn": 10,
+          "tp": 139
+        },
+        "missed_cases": 10,
+        "brier": 0.1971,
+        "ece": 0.1296,
+        "center": "Long Beach VA",
+        "pos_rate": 0.745,
+        "mean_pred": 0.6154,
+        "spec_at_sens90": 0.2157,
+        "sens_at_spec90": 0.3826,
+        "net_benefit": 0.5592,
+        "n_missing_ca": 198,
+        "n_missing_thal": 166
+      }
+    },
+    "merged": {
+      "roc_auc": 0.8031,
+      "pr_auc": 0.8548,
+      "accuracy": 0.7115,
+      "precision": 0.7143,
+      "recall": 0.8649,
+      "f1": 0.7824,
+      "threshold": 0.3816,
+      "n": 617,
+      "n_pos": 370,
+      "confusion": {
+        "tn": 119,
+        "fp": 128,
+        "fn": 50,
+        "tp": 320
+      },
+      "missed_cases": 50,
+      "brier": 0.1831,
+      "ece": 0.0815,
+      "center": "外部合并",
+      "pos_rate": 0.5997,
+      "mean_pred": 0.5242,
+      "spec_at_sens90": 0.4453,
+      "sens_at_spec90": 0.4622,
+      "net_benefit": 0.3906
+    },
+    "prior_adjusted": {
+      "hungarian": {
+        "recall": 0.8113,
+        "precision": 0.6615,
+        "f1": 0.7288,
+        "brier": 0.1403
+      },
+      "switzerland": {
+        "recall": 1.0,
+        "precision": 0.935,
+        "f1": 0.9664,
+        "brier": 0.0597
+      },
+      "va": {
+        "recall": 0.9933,
+        "precision": 0.7475,
+        "f1": 0.853,
+        "brier": 0.1877
+      }
+    },
+    "em": {
+      "hungarian": {
+        "est_prior": 0.4422,
+        "true_prior": 0.3605,
+        "recall": 0.8774,
+        "brier": 0.1481,
+        "ece": 0.1393
+      },
+      "switzerland": {
+        "est_prior": 0.9344,
+        "true_prior": 0.935,
+        "recall": 1.0,
+        "brier": 0.0597,
+        "ece": 0.0135
+      },
+      "va": {
+        "est_prior": 1.0,
+        "true_prior": 0.745,
+        "recall": 1.0,
+        "brier": 0.255,
+        "ece": 0.255
+      }
+    },
+    "merged_prior_adjusted": {
+      "roc_auc": 0.8679,
+      "pr_auc": 0.8949,
+      "accuracy": 0.8006,
+      "precision": 0.7738,
+      "recall": 0.9432,
+      "f1": 0.8502,
+      "threshold": 0.3816,
+      "n": 617,
+      "n_pos": 370,
+      "confusion": {
+        "tn": 145,
+        "fp": 102,
+        "fn": 21,
+        "tp": 349
+      },
+      "missed_cases": 21,
+      "brier": 0.1396,
+      "ece": 0.0601
+    },
+    "dca": [
+      {
+        "threshold": 0.2,
+        "net_benefit": 0.4996,
+        "treat_all": 0.4996,
+        "treat_none": 0.0
+      },
+      {
+        "threshold": 0.3,
+        "net_benefit": 0.4561,
+        "treat_all": 0.4281,
+        "treat_none": 0.0
+      },
+      {
+        "threshold": 0.382,
+        "net_benefit": 0.3904,
+        "treat_all": 0.3522,
+        "treat_none": 0.0
+      },
+      {
+        "threshold": 0.4,
+        "net_benefit": 0.3863,
+        "treat_all": 0.3328,
+        "treat_none": 0.0
+      },
+      {
+        "threshold": 0.5,
+        "net_benefit": 0.3225,
+        "treat_all": 0.1994,
+        "treat_none": 0.0
+      },
+      {
+        "threshold": 0.6,
+        "net_benefit": 0.278,
+        "treat_all": -0.0008,
+        "treat_none": 0.0
+      }
+    ]
+  },
+  "unaligned": {
+    "threshold": 0.3816,
+    "centers": {
+      "hungarian": {
+        "roc_auc": 0.773,
+        "pr_auc": 0.6127,
+        "accuracy": 0.6871,
+        "precision": 0.5432,
+        "recall": 0.8302,
+        "f1": 0.6567,
+        "threshold": 0.3816,
+        "n": 294,
+        "n_pos": 106,
+        "confusion": {
+          "tn": 114,
+          "fp": 74,
+          "fn": 18,
+          "tp": 88
+        },
+        "missed_cases": 18,
+        "brier": 0.1887,
+        "ece": 0.0999,
+        "center": "Hungarian",
+        "pos_rate": 0.3605,
+        "mean_pred": 0.4049,
+        "spec_at_sens90": 0.3989,
+        "sens_at_spec90": 0.4245,
+        "net_benefit": 0.144
+      },
+      "switzerland": {
+        "roc_auc": 0.6359,
+        "pr_auc": 0.9593,
+        "accuracy": 0.7805,
+        "precision": 0.949,
+        "recall": 0.8087,
+        "f1": 0.8732,
+        "threshold": 0.3816,
+        "n": 123,
+        "n_pos": 115,
+        "confusion": {
+          "tn": 3,
+          "fp": 5,
+          "fn": 22,
+          "tp": 93
+        },
+        "missed_cases": 22,
+        "brier": 0.2456,
+        "ece": 0.4123,
+        "center": "Switzerland",
+        "pos_rate": 0.935,
+        "mean_pred": 0.5226,
+        "spec_at_sens90": 0.125,
+        "sens_at_spec90": 0.0957,
+        "net_benefit": 0.731
+      },
+      "va": {
+        "roc_auc": 0.7004,
+        "pr_auc": 0.8592,
+        "accuracy": 0.76,
+        "precision": 0.776,
+        "recall": 0.953,
+        "f1": 0.8554,
+        "threshold": 0.3816,
+        "n": 200,
+        "n_pos": 149,
+        "confusion": {
+          "tn": 10,
+          "fp": 41,
+          "fn": 7,
+          "tp": 142
+        },
+        "missed_cases": 7,
+        "brier": 0.2017,
+        "ece": 0.1749,
+        "center": "Long Beach VA",
+        "pos_rate": 0.745,
+        "mean_pred": 0.5782,
+        "spec_at_sens90": 0.2549,
+        "sens_at_spec90": 0.2953,
+        "net_benefit": 0.5835
+      }
+    },
+    "merged": {
+      "roc_auc": 0.7706,
+      "pr_auc": 0.809,
+      "accuracy": 0.7293,
+      "precision": 0.7291,
+      "recall": 0.873,
+      "f1": 0.7946,
+      "threshold": 0.3816,
+      "n": 617,
+      "n_pos": 370,
+      "confusion": {
+        "tn": 127,
+        "fp": 120,
+        "fn": 47,
+        "tp": 323
+      },
+      "missed_cases": 47,
+      "brier": 0.2043,
+      "ece": 0.1161,
+      "center": "外部合并（未对齐）",
+      "pos_rate": 0.5997,
+      "mean_pred": 0.4846,
+      "spec_at_sens90": 0.4453,
+      "sens_at_spec90": 0.427,
+      "net_benefit": 0.4035
+    }
+  }
+}

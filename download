@@ -1,0 +1,15 @@
+# 依赖与产物
+.deps/
+.venv/
+__pycache__/
+*.pyc
+
+# 数据与模型产物（体积大，且可由脚本重建）
+outputs/models/
+outputs/*.json
+outputs/reports/*.png
+
+# 编辑器
+.idea/
+.vscode/
+.DS_Store

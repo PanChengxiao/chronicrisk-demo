@@ -1,0 +1,270 @@
+{
+  "heart": {
+    "disease": "heart",
+    "n_test": 61,
+    "spearman_builtin_perm": 0.736,
+    "spearman_perm_occlusion": 0.659,
+    "table": [
+      {
+        "feature": "ca",
+        "label": "主要血管数",
+        "builtin": 0.1071,
+        "perm": 0.0519,
+        "perm_std": 0.0155,
+        "occlusion": 0.0744,
+        "top5_freq": 0.97,
+        "builtin_rank": 3,
+        "perm_rank": 1,
+        "occlusion_rank": 3
+      },
+      {
+        "feature": "cp",
+        "label": "胸痛类型",
+        "builtin": 0.1194,
+        "perm": 0.0348,
+        "perm_std": 0.0153,
+        "occlusion": 0.0891,
+        "top5_freq": 0.85,
+        "builtin_rank": 2,
+        "perm_rank": 2,
+        "occlusion_rank": 2
+      },
+      {
+        "feature": "oldpeak",
+        "label": "ST 段压低",
+        "builtin": 0.1038,
+        "perm": 0.0195,
+        "perm_std": 0.011,
+        "occlusion": 0.0455,
+        "top5_freq": 0.74,
+        "builtin_rank": 4,
+        "perm_rank": 3,
+        "occlusion_rank": 6
+      },
+      {
+        "feature": "thal",
+        "label": "铊负荷试验结果",
+        "builtin": 0.1682,
+        "perm": 0.0188,
+        "perm_std": 0.0223,
+        "occlusion": 0.0912,
+        "top5_freq": 0.6,
+        "builtin_rank": 1,
+        "perm_rank": 4,
+        "occlusion_rank": 1
+      },
+      {
+        "feature": "sex",
+        "label": "性别",
+        "builtin": 0.0471,
+        "perm": 0.0155,
+        "perm_std": 0.0107,
+        "occlusion": 0.028,
+        "top5_freq": 0.6,
+        "builtin_rank": 9,
+        "perm_rank": 5,
+        "occlusion_rank": 7
+      },
+      {
+        "feature": "thalach",
+        "label": "最大心率",
+        "builtin": 0.103,
+        "perm": 0.0105,
+        "perm_std": 0.01,
+        "occlusion": 0.0625,
+        "top5_freq": 0.44,
+        "builtin_rank": 5,
+        "perm_rank": 6,
+        "occlusion_rank": 5
+      },
+      {
+        "feature": "exang",
+        "label": "运动诱发心绞痛",
+        "builtin": 0.0665,
+        "perm": 0.0093,
+        "perm_std": 0.0083,
+        "occlusion": 0.0251,
+        "top5_freq": 0.44,
+        "builtin_rank": 7,
+        "perm_rank": 7,
+        "occlusion_rank": 8
+      },
+      {
+        "feature": "age",
+        "label": "年龄",
+        "builtin": 0.0534,
+        "perm": 0.0076,
+        "perm_std": 0.0073,
+        "occlusion": 0.0249,
+        "top5_freq": 0.29,
+        "builtin_rank": 8,
+        "perm_rank": 8,
+        "occlusion_rank": 9
+      },
+      {
+        "feature": "trestbps",
+        "label": "静息血压",
+        "builtin": 0.0418,
+        "perm": 0.0029,
+        "perm_std": 0.0036,
+        "occlusion": 0.0093,
+        "top5_freq": 0.01,
+        "builtin_rank": 11,
+        "perm_rank": 9,
+        "occlusion_rank": 12
+      },
+      {
+        "feature": "restecg",
+        "label": "静息心电图",
+        "builtin": 0.0167,
+        "perm": 0.0013,
+        "perm_std": 0.0029,
+        "occlusion": 0.013,
+        "top5_freq": 0.01,
+        "builtin_rank": 12,
+        "perm_rank": 10,
+        "occlusion_rank": 10
+      },
+      {
+        "feature": "fbs",
+        "label": "空腹血糖 > 120mg/dl",
+        "builtin": 0.0051,
+        "perm": 0.0003,
+        "perm_std": 0.0008,
+        "occlusion": 0.0005,
+        "top5_freq": 0.02,
+        "builtin_rank": 13,
+        "perm_rank": 11,
+        "occlusion_rank": 13
+      },
+      {
+        "feature": "chol",
+        "label": "血清胆固醇",
+        "builtin": 0.0432,
+        "perm": -0.0008,
+        "perm_std": 0.004,
+        "occlusion": 0.0113,
+        "top5_freq": 0.0,
+        "builtin_rank": 10,
+        "perm_rank": 12,
+        "occlusion_rank": 11
+      },
+      {
+        "feature": "slope",
+        "label": "ST 段斜率",
+        "builtin": 0.0715,
+        "perm": -0.0091,
+        "perm_std": 0.013,
+        "occlusion": 0.0645,
+        "top5_freq": 0.03,
+        "builtin_rank": 6,
+        "perm_rank": 13,
+        "occlusion_rank": 4
+      }
+    ]
+  },
+  "diabetes": {
+    "disease": "diabetes",
+    "n_test": 154,
+    "spearman_builtin_perm": 1.0,
+    "spearman_perm_occlusion": 1.0,
+    "table": [
+      {
+        "feature": "glucose",
+        "label": "口服葡萄糖耐量 2h 血糖",
+        "builtin": 1.183,
+        "perm": 0.1573,
+        "perm_std": 0.0288,
+        "occlusion": 0.1595,
+        "top5_freq": 1.0,
+        "builtin_rank": 1,
+        "perm_rank": 1,
+        "occlusion_rank": 1
+      },
+      {
+        "feature": "bmi",
+        "label": "体质指数",
+        "builtin": 0.7094,
+        "perm": 0.0292,
+        "perm_std": 0.0157,
+        "occlusion": 0.0812,
+        "top5_freq": 1.0,
+        "builtin_rank": 2,
+        "perm_rank": 2,
+        "occlusion_rank": 2
+      },
+      {
+        "feature": "pregnancies",
+        "label": "怀孕次数",
+        "builtin": 0.3725,
+        "perm": 0.0272,
+        "perm_std": 0.0096,
+        "occlusion": 0.0493,
+        "top5_freq": 0.99,
+        "builtin_rank": 3,
+        "perm_rank": 3,
+        "occlusion_rank": 3
+      },
+      {
+        "feature": "diabetespedigree",
+        "label": "糖尿病家族史指数",
+        "builtin": 0.2875,
+        "perm": 0.0106,
+        "perm_std": 0.007,
+        "occlusion": 0.0267,
+        "top5_freq": 0.94,
+        "builtin_rank": 4,
+        "perm_rank": 4,
+        "occlusion_rank": 4
+      },
+      {
+        "feature": "age",
+        "label": "年龄",
+        "builtin": 0.1864,
+        "perm": 0.0063,
+        "perm_std": 0.0039,
+        "occlusion": 0.0201,
+        "top5_freq": 0.79,
+        "builtin_rank": 5,
+        "perm_rank": 5,
+        "occlusion_rank": 5
+      },
+      {
+        "feature": "insulin",
+        "label": "2h 血清胰岛素",
+        "builtin": 0.0447,
+        "perm": 0.0012,
+        "perm_std": 0.0016,
+        "occlusion": 0.0042,
+        "top5_freq": 0.13,
+        "builtin_rank": 6,
+        "perm_rank": 6,
+        "occlusion_rank": 6
+      },
+      {
+        "feature": "bloodpressure",
+        "label": "舒张压",
+        "builtin": 0.0148,
+        "perm": 0.0009,
+        "perm_std": 0.0004,
+        "occlusion": 0.0015,
+        "top5_freq": 0.11,
+        "builtin_rank": 7,
+        "perm_rank": 7,
+        "occlusion_rank": 7
+      },
+      {
+        "feature": "skinthickness",
+        "label": "三头肌皮褶厚度",
+        "builtin": 0.0135,
+        "perm": 0.0004,
+        "perm_std": 0.0003,
+        "occlusion": 0.0012,
+        "top5_freq": 0.04,
+        "builtin_rank": 8,
+        "perm_rank": 8,
+        "occlusion_rank": 8
+      }
+    ]
+  }
+}

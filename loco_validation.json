@@ -1,0 +1,90 @@
+[
+  {
+    "holdout": "Cleveland",
+    "n_train": 617,
+    "n_test": 302,
+    "pos_rate_test": 0.457,
+    "logistic": {
+      "auc": 0.837,
+      "pr_auc": 0.7847
+    },
+    "random_forest": {
+      "auc": 0.811,
+      "pr_auc": 0.717
+    },
+    "xgboost": {
+      "auc": 0.796,
+      "pr_auc": 0.7404
+    },
+    "hist_gbdt": {
+      "auc": 0.7787,
+      "pr_auc": 0.698
+    }
+  },
+  {
+    "holdout": "Hungarian",
+    "n_train": 625,
+    "n_test": 294,
+    "pos_rate_test": 0.3605,
+    "logistic": {
+      "auc": 0.8957,
+      "pr_auc": 0.848
+    },
+    "random_forest": {
+      "auc": 0.8932,
+      "pr_auc": 0.7938
+    },
+    "xgboost": {
+      "auc": 0.8639,
+      "pr_auc": 0.7483
+    },
+    "hist_gbdt": {
+      "auc": 0.8555,
+      "pr_auc": 0.72
+    }
+  },
+  {
+    "holdout": "Switzerland",
+    "n_train": 796,
+    "n_test": 123,
+    "pos_rate_test": 0.935,
+    "logistic": {
+      "auc": 0.7196,
+      "pr_auc": 0.9716
+    },
+    "random_forest": {
+      "auc": 0.7283,
+      "pr_auc": 0.9589
+    },
+    "xgboost": {
+      "auc": 0.7467,
+      "pr_auc": 0.971
+    },
+    "hist_gbdt": {
+      "auc": 0.7163,
+      "pr_auc": 0.9654
+    }
+  },
+  {
+    "holdout": "Long Beach VA",
+    "n_train": 719,
+    "n_test": 200,
+    "pos_rate_test": 0.745,
+    "logistic": {
+      "auc": 0.6806,
+      "pr_auc": 0.8441
+    },
+    "random_forest": {
+      "auc": 0.7111,
+      "pr_auc": 0.8447
+    },
+    "xgboost": {
+      "auc": 0.6683,
+      "pr_auc": 0.83
+    },
+    "hist_gbdt": {
+      "auc": 0.6376,
+      "pr_auc": 0.8082
+    }
+  }
+]

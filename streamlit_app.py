@@ -115,7 +115,15 @@ with st.sidebar:
     st.write(f"- 训练样本：`{t['n']}` 例（阳性 {t['n_pos']}）")
     st.caption(f"阈值取法：{bundle['threshold_note']}")
     st.divider()
-    st.caption("数据来源：UCI Heart Disease（303 例）、Pima Indians Diabetes（768 例）。"
+    with st.expander("患病率校正（可选）", expanded=False):
+        use_prior = st.checkbox("按目标人群患病率校正概率", value=False,
+                                help="先验校正：odds_adj = odds × [π₁/(1−π₁)] ÷ [π₀/(1−π₀)]")
+        train_prev = bundle["dataset"]["n_pos"] / bundle["dataset"]["n_rows"]
+        prev = st.number_input("目标人群患病率 π₁", min_value=0.01, max_value=0.99,
+                               value=float(round(train_prev, 3)), step=0.01, format="%.2f",
+                               disabled=not use_prior)
+    st.divider()
+    st.caption("数据来源：UCI Heart Disease（302 例，去重后）、Pima Indians Diabetes（768 例）。"
                "结论仅反映队列内的统计关联，不能用于真实诊断。")
 
 PRESETS = {
@@ -155,8 +163,10 @@ st.write("")
 predict_clicked = st.button("预测", type="primary", use_container_width=True)
 
 if predict_clicked:
-    st.session_state["result"] = pred.predict(disease, record)
+    st.session_state["result"] = pred.predict(
+        disease, record, target_prevalence=(prev if use_prior else None))
     st.session_state["result_disease"] = disease
+    st.session_state["result_prior"] = use_prior
 
 result = st.session_state.get("result")
 if result and st.session_state.get("result_disease") == disease:

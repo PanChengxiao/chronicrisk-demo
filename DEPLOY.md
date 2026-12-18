@@ -26,16 +26,24 @@ src/                      ← 数据/特征/模型/推理四层
 
 ## 1. 传到 GitHub
 
-**方式 A：网页上传（不用装 git）**
+**准备**：把 `chronic-risk-src.zip` 解压到一个普通文件夹（路径里别有中文和空格，例如 `D:\cr-demo`）。解压后 `streamlit_app.py` 就在这一层——**这一层就是仓库根目录**。
 
-1. github.com → 右上角 `+` → New repository → 名字如 `chronic-risk-demo` → Public → Create
-2. 进入仓库 → `Add file` → `Upload files` → 把整个项目文件夹拖进去（注意别拖 `.deps`）
-3. 底部 `Commit changes`
+**方式 A：网页上传（不用装 git，推荐）**
+
+1. 登录 github.com（没账号先注册，邮箱验证一下）
+2. 右上角 `+` → `New repository`
+3. 填 Repository name：`chronic-risk-demo`；选 **Public**；**不要**勾 "Add a README file"；点 `Create repository`
+4. 新仓库页面点 `uploading an existing file`（或 `Add file` → `Upload files`）
+5. 打开解压后的文件夹，`Ctrl+A` 全选，**拖进**网页的虚线上传区
+
+   > 拖的是文件夹里的内容，不是文件夹本身。判断方法：上传列表里应该直接看到 `streamlit_app.py`、`src/`、`data/`，而不是一个 `cr-demo/` 开头的前缀。
+   > `.deps/`（529 MB）不要上传，它本来就是为了本机跑得快才存在的。
+6. 页面底部点 `Commit changes`
 
 **方式 B：命令行**
 
 ```bash
-cd chronic-risk
+cd 解压后的目录
 git init
 git add .
 git commit -m "chronic disease risk demo"
@@ -44,7 +52,7 @@ git remote add origin https://github.com/<你的用户名>/chronic-risk-demo.git
 git push -u origin main
 ```
 
-上传完检查一眼：仓库首页应该能看到 `streamlit_app.py` 和 `src/` 在同一层。
+**检查**：刷新仓库首页，第一层应该看到 `streamlit_app.py`、`src`、`configs`、`data`、`requirements.txt` 和一个 `.streamlit` 文件夹。如果它们被套在一个子文件夹里，后面 Main file path 就要写成 `子文件夹名/streamlit_app.py`。
 
 ---
 
@@ -72,7 +80,19 @@ git push -u origin main
 
 ---
 
-## 4. 页面长什么样
+## 4. 验收：部署成功应该看到什么
+
+打开链接后按这三步核对，全对说明部署没问题：
+
+| 操作 | 预期结果 |
+|---|---|
+| 什么都不填，直接点「预测」 | 心脏病 · 风险概率 **约 28.6%** · 低风险 · 阴性（阈值 0.32） |
+| 展开「不知道怎么填」，点「填入高风险示例」再点预测 | 心脏病 · **约 97.2%** · 高风险 · 阳性 |
+| 侧边栏切到「糖尿病」，点「填入高风险示例」再点预测 | 糖尿病 · **约 99.3%** · 高风险 · 阳性（阈值 0.40） |
+
+数值完全一致说明训练用的是同一份数据、同一个随机种子（42）。
+
+## 5. 页面长什么样
 
 - **侧边栏**：疾病选择（心脏病 / 糖尿病）、当前模型信息（主模型、阈值、测试 AUC / 召回、样本量）、数据来源与免责说明
 - **主区**：按字段契约逐项渲染输入框（心脏病 13 项、糖尿病 8 项），每项都有单位、训练范围提示
@@ -83,7 +103,7 @@ git push -u origin main
 
 ---
 
-## 5. 常见问题
+## 6. 常见问题
 
 | 现象 | 原因 / 处理 |
 |---|---|
@@ -97,7 +117,7 @@ git push -u origin main
 
 ---
 
-## 6. 公开前的三件事
+## 7. 公开前的三件事
 
 1. **不要输入真实患者数据**：这是公开演示页，输入内容会经过第三方托管服务。
 2. **页面已带免责声明**，但汇报时也要口头说明：模型训练于 303 / 768 例公开数据，无外部验证，**不是医疗器械**。
@@ -105,7 +125,7 @@ git push -u origin main
 
 ---
 
-## 7. 备选：不依赖 Streamlit Cloud
+## 8. 备选：不依赖 Streamlit Cloud
 
 如果之后想让它在自己服务器上跑：
 
