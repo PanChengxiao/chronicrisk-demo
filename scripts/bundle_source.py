@@ -18,12 +18,12 @@ DIST = ROOT / "dist"
 SECTIONS = [
     ("入口与配置", ["run.ps1", "requirements.txt", "requirements-dev.txt",
                     "configs/config.toml", "src/config.py", ".streamlit/config.toml"]),
-    ("数据层", ["src/data/adapters.py"]),
+    ("数据层", ["src/data/adapters.py", "src/data/codes.py", "src/data/external.py"]),
     ("特征层", ["src/features/spec.py"]),
-    ("模型层", ["src/models/train.py", "src/models/explain.py"]),
+    ("模型层", ["src/models/train.py", "src/models/explain.py", "src/models/metrics.py", "src/models/calibrate.py", "src/models/decision.py"]),
     ("推理层", ["src/serve/predictor.py"]),
     ("应用层", ["streamlit_app.py", "app/streamlit_app.py"]),
-    ("辅助", ["scripts/fetch_data.py", "tests/smoke_test.py", "scripts/bundle_source.py"]),
+    ("辅助", ["scripts/fetch_data.py", "scripts/external_validation.py", "scripts/loco_validation.py", "scripts/tabpfn_compare.py", "scripts/threshold_analysis.py", "scripts/attention_audit.py", "scripts/external_validation_diabetes.py", "tests/smoke_test.py", "scripts/bundle_source.py"]),
 ]
 
 LANG = {".py": "python", ".toml": "toml", ".ps1": "powershell", ".txt": "text"}

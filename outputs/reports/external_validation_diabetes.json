@@ -1,0 +1,94 @@
+{
+  "threshold": 0.2701,
+  "train_prevalence": 0.349,
+  "variants": {
+    "raw": {
+      "n": 1065,
+      "auc": 0.851,
+      "pr_auc": 0.9487,
+      "recall": 0.7714,
+      "specificity": 0.773,
+      "missed": 192,
+      "brier": 0.225,
+      "ece": 0.2625,
+      "prior_adjusted": {
+        "recall": 0.9738,
+        "specificity": 0.444,
+        "brier": 0.117,
+        "ece": 0.0644
+      },
+      "em": {
+        "est_prior": 0.6988,
+        "recall": 0.9452,
+        "brier": 0.1319,
+        "ece": 0.109
+      }
+    },
+    "units": {
+      "n": 1065,
+      "auc": 0.8517,
+      "pr_auc": 0.949,
+      "recall": 0.719,
+      "specificity": 0.813,
+      "missed": 236,
+      "brier": 0.2596,
+      "ece": 0.3098,
+      "prior_adjusted": {
+        "recall": 0.9536,
+        "specificity": 0.52,
+        "brier": 0.1287,
+        "ece": 0.0973
+      },
+      "em": {
+        "est_prior": 0.6044,
+        "recall": 0.844,
+        "brier": 0.1756,
+        "ece": 0.1843
+      }
+    },
+    "units_ins": {
+      "n": 1065,
+      "auc": 0.8525,
+      "pr_auc": 0.9493,
+      "recall": 0.7083,
+      "specificity": 0.813,
+      "missed": 245,
+      "brier": 0.2641,
+      "ece": 0.3156,
+      "prior_adjusted": {
+        "recall": 0.9524,
+        "specificity": 0.524,
+        "brier": 0.1306,
+        "ece": 0.1056
+      },
+      "em": {
+        "est_prior": 0.592,
+        "recall": 0.8274,
+        "brier": 0.1825,
+        "ece": 0.1976
+      }
+    },
+    "units_ins_log": {
+      "n": 1065,
+      "auc": 0.9049,
+      "pr_auc": 0.9663,
+      "recall": 0.6333,
+      "specificity": 0.956,
+      "missed": 308,
+      "brier": 0.3068,
+      "ece": 0.3923,
+      "prior_adjusted": {
+        "recall": 0.9286,
+        "specificity": 0.698,
+        "brier": 0.1301,
+        "ece": 0.1475
+      },
+      "em": {
+        "est_prior": 0.4458,
+        "recall": 0.7071,
+        "brier": 0.2625,
+        "ece": 0.343
+      }
+    }
+  }
+}

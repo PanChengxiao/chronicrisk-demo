@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T14:46:48+08:00",
+  "generated_at": "2026-12-18T11:56:14+08:00",
   "environment": {
     "python": "3.12.14",
     "platform": "Windows-11-10.0.26200-SP0"
@@ -11,15 +11,16 @@
       "dataset": {
         "name": "heart",
         "file": "C:\\Users\\pcx\\Documents\\deepseek-harness\\default-workspace\\chronic-risk\\data\\raw\\heart.csv",
-        "n_rows": 303,
+        "n_rows": 302,
         "n_pos": 138,
-        "positive_rate": 0.4554,
+        "positive_rate": 0.457,
         "notes": [
-          "检测到标注方向为 1=无病（Kaggle heart.csv 惯例），已翻转，统一为 1=患病"
+          "检测到标注方向为 1=无病（Kaggle heart.csv 惯例），已翻转，统一为 1=患病",
+          "去掉 1 行完全重复的记录"
         ]
       },
       "split": {
-        "train": 181,
+        "train": 180,
         "val": 61,
         "test": 61,
         "seed": 42
@@ -27,178 +28,226 @@
       "candidates": {
         "logistic": {
           "roc_auc": {
-            "mean": 0.8982,
-            "std": 0.0275
+            "mean": 0.8724,
+            "std": 0.0406
           },
           "accuracy": {
-            "mean": 0.8342,
-            "std": 0.0305
+            "mean": 0.8389,
+            "std": 0.0324
           },
           "precision": {
-            "mean": 0.8243,
-            "std": 0.0706
+            "mean": 0.8209,
+            "std": 0.0555
           },
           "recall": {
-            "mean": 0.8184,
-            "std": 0.0619
+            "mean": 0.8441,
+            "std": 0.1211
           },
           "f1": {
-            "mean": 0.817,
-            "std": 0.0318
+            "mean": 0.824,
+            "std": 0.0457
           }
         },
         "random_forest": {
           "roc_auc": {
-            "mean": 0.894,
-            "std": 0.0278
+            "mean": 0.8936,
+            "std": 0.0465
           },
           "accuracy": {
-            "mean": 0.8122,
-            "std": 0.0206
+            "mean": 0.8278,
+            "std": 0.0539
           },
           "precision": {
-            "mean": 0.7871,
-            "std": 0.0361
+            "mean": 0.7859,
+            "std": 0.0353
           },
           "recall": {
-            "mean": 0.8051,
-            "std": 0.0446
+            "mean": 0.8551,
+            "std": 0.1216
           },
           "f1": {
-            "mean": 0.7948,
-            "std": 0.0254
+            "mean": 0.8151,
+            "std": 0.0678
           }
         },
         "xgboost": {
           "roc_auc": {
-            "mean": 0.8664,
-            "std": 0.0277
+            "mean": 0.8649,
+            "std": 0.0426
           },
           "accuracy": {
-            "mean": 0.8069,
-            "std": 0.033
+            "mean": 0.7944,
+            "std": 0.0624
           },
           "precision": {
-            "mean": 0.7986,
-            "std": 0.0423
+            "mean": 0.7766,
+            "std": 0.0661
           },
           "recall": {
-            "mean": 0.7684,
-            "std": 0.0437
+            "mean": 0.7691,
+            "std": 0.1105
           },
           "f1": {
-            "mean": 0.7827,
-            "std": 0.0374
+            "mean": 0.7701,
+            "std": 0.0789
+          }
+        },
+        "hist_gbdt": {
+          "roc_auc": {
+            "mean": 0.8575,
+            "std": 0.0375
+          },
+          "accuracy": {
+            "mean": 0.7667,
+            "std": 0.0544
+          },
+          "precision": {
+            "mean": 0.7391,
+            "std": 0.0518
+          },
+          "recall": {
+            "mean": 0.7574,
+            "std": 0.1214
+          },
+          "f1": {
+            "mean": 0.7425,
+            "std": 0.0758
           }
         }
       },
-      "selected_model": "logistic",
-      "threshold": 0.32390960851046335,
-      "threshold_note": "召回优先：TPR≥0.85 前提下 FPR 最小（0.182）",
+      "selected_model": "random_forest",
+      "threshold": 0.38159170926902114,
+      "threshold_note": "召回优先：TPR≥0.85 前提下 FPR 最小（0.242）",
       "validation": {
-        "roc_auc": 0.9221,
-        "accuracy": 0.8525,
-        "precision": 0.8065,
-        "recall": 0.8929,
-        "f1": 0.8475,
-        "threshold": 0.3239,
+        "roc_auc": 0.9091,
+        "pr_auc": 0.9186,
+        "accuracy": 0.8033,
+        "precision": 0.75,
+        "recall": 0.8571,
+        "f1": 0.8,
+        "threshold": 0.3816,
         "n": 61,
         "n_pos": 28,
         "confusion": {
-          "tn": 27,
-          "fp": 6,
-          "fn": 3,
-          "tp": 25
+          "tn": 25,
+          "fp": 8,
+          "fn": 4,
+          "tp": 24
         },
-        "missed_cases": 3
+        "missed_cases": 4,
+        "brier": 0.1195,
+        "ece": 0.0873
       },
       "test": {
-        "roc_auc": 0.9405,
-        "accuracy": 0.8033,
-        "precision": 0.7353,
-        "recall": 0.8929,
-        "f1": 0.8065,
-        "threshold": 0.3239,
+        "roc_auc": 0.9015,
+        "pr_auc": 0.8818,
+        "accuracy": 0.8197,
+        "precision": 0.7742,
+        "recall": 0.8571,
+        "f1": 0.8136,
+        "threshold": 0.3816,
         "n": 61,
         "n_pos": 28,
         "confusion": {
-          "tn": 24,
-          "fp": 9,
-          "fn": 3,
-          "tp": 25
+          "tn": 26,
+          "fp": 7,
+          "fn": 4,
+          "tp": 24
         },
-        "missed_cases": 3
+        "missed_cases": 4,
+        "brier": 0.1328,
+        "ece": 0.1229
       },
-      "importance_channel": "系数绝对值",
+      "importance_channel": "不纯度/增益",
       "importance": [
         {
-          "feature": "ca",
-          "label": "主要血管数",
-          "importance": 3.4525538067140906
+          "feature": "thal",
+          "label": "铊负荷试验结果",
+          "importance": 0.16820828867425708
         },
         {
           "feature": "cp",
           "label": "胸痛类型",
-          "importance": 2.4489086877351838
+          "importance": 0.11940394250484083
         },
         {
-          "feature": "thal",
-          "label": "地中海贫血类型",
-          "importance": 1.9710063437951466
-        },
-        {
-          "feature": "sex",
-          "label": "性别",
-          "importance": 1.1967000292436782
-        },
-        {
-          "feature": "slope",
-          "label": "ST 段斜率",
-          "importance": 1.1609942191817375
-        },
-        {
-          "feature": "exang",
-          "label": "运动诱发心绞痛",
-          "importance": 0.6481279825662141
-        },
-        {
-          "feature": "restecg",
-          "label": "静息心电图",
-          "importance": 0.49107715370779914
+          "feature": "ca",
+          "label": "主要血管数",
+          "importance": 0.10710482723857746
         },
         {
           "feature": "oldpeak",
           "label": "ST 段压低",
-          "importance": 0.4404298181903876
+          "importance": 0.10382059655595038
         },
         {
           "feature": "thalach",
           "label": "最大心率",
-          "importance": 0.26164356711562237
+          "importance": 0.10303425893083208
         },
         {
-          "feature": "trestbps",
-          "label": "静息血压",
-          "importance": 0.2559440217101934
+          "feature": "slope",
+          "label": "ST 段斜率",
+          "importance": 0.0714514877184354
         },
         {
-          "feature": "chol",
-          "label": "血清胆固醇",
-          "importance": 0.2064205816837343
-        },
-        {
-          "feature": "fbs",
-          "label": "空腹血糖 > 120mg/dl",
-          "importance": 0.08733838913036869
+          "feature": "exang",
+          "label": "运动诱发心绞痛",
+          "importance": 0.06647633363907676
         },
         {
           "feature": "age",
           "label": "年龄",
-          "importance": 0.042554576589358
+          "importance": 0.05343944208286344
+        },
+        {
+          "feature": "sex",
+          "label": "性别",
+          "importance": 0.047104254596264286
+        },
+        {
+          "feature": "chol",
+          "label": "血清胆固醇",
+          "importance": 0.04323298651496122
+        },
+        {
+          "feature": "trestbps",
+          "label": "静息血压",
+          "importance": 0.04181666423964543
+        },
+        {
+          "feature": "restecg",
+          "label": "静息心电图",
+          "importance": 0.016660616766291388
+        },
+        {
+          "feature": "fbs",
+          "label": "空腹血糖 > 120mg/dl",
+          "importance": 0.005065321684185846
         }
       ],
+      "calibration": {
+        "method": "sigmoid",
+        "test_brier_raw": 0.1348,
+        "test_brier_cal": 0.1328,
+        "test_ece_raw": 0.1044,
+        "test_ece_cal": 0.1229
+      },
+      "options": {
+        "missing_indicators": true,
+        "missing_augment": {
+          "enabled": false,
+          "cols": [
+            "ca",
+            "thal"
+          ],
+          "rate": 0.8
+        },
+        "feature_dropout": 0.1,
+        "calibration_method": "sigmoid"
+      },
       "model_path": "C:\\Users\\pcx\\Documents\\deepseek-harness\\default-workspace\\chronic-risk\\outputs\\models\\heart.joblib",
-      "accuracy_at_0.5": 0.8197
+      "accuracy_at_0.5": 0.7705
     },
     "diabetes": {
       "label": "糖尿病",
@@ -284,18 +333,41 @@
             "mean": 0.6477,
             "std": 0.0215
           }
+        },
+        "hist_gbdt": {
+          "roc_auc": {
+            "mean": 0.7852,
+            "std": 0.0211
+          },
+          "accuracy": {
+            "mean": 0.7261,
+            "std": 0.0318
+          },
+          "precision": {
+            "mean": 0.6122,
+            "std": 0.0579
+          },
+          "recall": {
+            "mean": 0.625,
+            "std": 0.0559
+          },
+          "f1": {
+            "mean": 0.6138,
+            "std": 0.0223
+          }
         }
       },
       "selected_model": "logistic",
-      "threshold": 0.3992517807147785,
+      "threshold": 0.2700734715900733,
       "threshold_note": "召回优先：TPR≥0.80 前提下 FPR 最小（0.300）",
       "validation": {
         "roc_auc": 0.8522,
+        "pr_auc": 0.7577,
         "accuracy": 0.7403,
         "precision": 0.5946,
         "recall": 0.8148,
         "f1": 0.6875,
-        "threshold": 0.3993,
+        "threshold": 0.2701,
         "n": 154,
         "n_pos": 54,
         "confusion": {
@@ -304,15 +376,18 @@
           "fn": 10,
           "tp": 44
         },
-        "missed_cases": 10
+        "missed_cases": 10,
+        "brier": 0.1476,
+        "ece": 0.0666
       },
       "test": {
         "roc_auc": 0.8126,
+        "pr_auc": 0.6727,
         "accuracy": 0.7208,
         "precision": 0.5696,
         "recall": 0.8333,
         "f1": 0.6767,
-        "threshold": 0.3993,
+        "threshold": 0.2701,
         "n": 154,
         "n_pos": 54,
         "confusion": {
@@ -321,7 +396,9 @@
           "fn": 9,
           "tp": 45
         },
-        "missed_cases": 9
+        "missed_cases": 9,
+        "brier": 0.1741,
+        "ece": 0.0943
       },
       "importance_channel": "系数绝对值",
       "importance": [
@@ -366,8 +443,251 @@
           "importance": 0.013475740971224592
         }
       ],
+      "calibration": {
+        "method": "sigmoid",
+        "test_brier_raw": 0.1814,
+        "test_brier_cal": 0.1741,
+        "test_ece_raw": 0.1213,
+        "test_ece_cal": 0.0943
+      },
+      "options": {
+        "missing_indicators": false,
+        "missing_augment": {},
+        "feature_dropout": 0.0,
+        "calibration_method": "sigmoid"
+      },
       "model_path": "C:\\Users\\pcx\\Documents\\deepseek-harness\\default-workspace\\chronic-risk\\outputs\\models\\diabetes.joblib",
-      "accuracy_at_0.5": 0.7338
+      "accuracy_at_0.5": 0.7078
+    },
+    "heart_basic": {
+      "label": "心脏病（基础版·无造影）",
+      "dataset": {
+        "name": "heart",
+        "file": "C:\\Users\\pcx\\Documents\\deepseek-harness\\default-workspace\\chronic-risk\\data\\raw\\heart.csv",
+        "n_rows": 302,
+        "n_pos": 138,
+        "positive_rate": 0.457,
+        "notes": [
+          "检测到标注方向为 1=无病（Kaggle heart.csv 惯例），已翻转，统一为 1=患病",
+          "去掉 1 行完全重复的记录"
+        ]
+      },
+      "split": {
+        "train": 180,
+        "val": 61,
+        "test": 61,
+        "seed": 42
+      },
+      "candidates": {
+        "logistic": {
+          "roc_auc": {
+            "mean": 0.8344,
+            "std": 0.0518
+          },
+          "accuracy": {
+            "mean": 0.7778,
+            "std": 0.0527
+          },
+          "precision": {
+            "mean": 0.7712,
+            "std": 0.0641
+          },
+          "recall": {
+            "mean": 0.7463,
+            "std": 0.1169
+          },
+          "f1": {
+            "mean": 0.7508,
+            "std": 0.0673
+          }
+        },
+        "random_forest": {
+          "roc_auc": {
+            "mean": 0.8469,
+            "std": 0.0491
+          },
+          "accuracy": {
+            "mean": 0.7444,
+            "std": 0.0667
+          },
+          "precision": {
+            "mean": 0.7091,
+            "std": 0.0281
+          },
+          "recall": {
+            "mean": 0.7331,
+            "std": 0.1835
+          },
+          "f1": {
+            "mean": 0.7117,
+            "std": 0.1061
+          }
+        },
+        "xgboost": {
+          "roc_auc": {
+            "mean": 0.8288,
+            "std": 0.0424
+          },
+          "accuracy": {
+            "mean": 0.7556,
+            "std": 0.0619
+          },
+          "precision": {
+            "mean": 0.7373,
+            "std": 0.0535
+          },
+          "recall": {
+            "mean": 0.7066,
+            "std": 0.1548
+          },
+          "f1": {
+            "mean": 0.7156,
+            "std": 0.1042
+          }
+        },
+        "hist_gbdt": {
+          "roc_auc": {
+            "mean": 0.8282,
+            "std": 0.066
+          },
+          "accuracy": {
+            "mean": 0.75,
+            "std": 0.0703
+          },
+          "precision": {
+            "mean": 0.7164,
+            "std": 0.0593
+          },
+          "recall": {
+            "mean": 0.7316,
+            "std": 0.1388
+          },
+          "f1": {
+            "mean": 0.7213,
+            "std": 0.0986
+          }
+        }
+      },
+      "selected_model": "random_forest",
+      "threshold": 0.39583673228909916,
+      "threshold_note": "召回优先：TPR≥0.85 前提下 FPR 最小（0.242）",
+      "validation": {
+        "roc_auc": 0.8745,
+        "pr_auc": 0.874,
+        "accuracy": 0.8033,
+        "precision": 0.75,
+        "recall": 0.8571,
+        "f1": 0.8,
+        "threshold": 0.3958,
+        "n": 61,
+        "n_pos": 28,
+        "confusion": {
+          "tn": 25,
+          "fp": 8,
+          "fn": 4,
+          "tp": 24
+        },
+        "missed_cases": 4,
+        "brier": 0.1419,
+        "ece": 0.0594
+      },
+      "test": {
+        "roc_auc": 0.8636,
+        "pr_auc": 0.8641,
+        "accuracy": 0.7541,
+        "precision": 0.7241,
+        "recall": 0.75,
+        "f1": 0.7368,
+        "threshold": 0.3958,
+        "n": 61,
+        "n_pos": 28,
+        "confusion": {
+          "tn": 25,
+          "fp": 8,
+          "fn": 7,
+          "tp": 21
+        },
+        "missed_cases": 7,
+        "brier": 0.152,
+        "ece": 0.111
+      },
+      "importance_channel": "不纯度/增益",
+      "importance": [
+        {
+          "feature": "thalach",
+          "label": "最大心率",
+          "importance": 0.1612083498637624
+        },
+        {
+          "feature": "cp",
+          "label": "胸痛类型",
+          "importance": 0.15274560754891212
+        },
+        {
+          "feature": "oldpeak",
+          "label": "ST 段压低",
+          "importance": 0.14133671463215486
+        },
+        {
+          "feature": "slope",
+          "label": "ST 段斜率",
+          "importance": 0.09557106251404295
+        },
+        {
+          "feature": "exang",
+          "label": "运动诱发心绞痛",
+          "importance": 0.0953975288599605
+        },
+        {
+          "feature": "age",
+          "label": "年龄",
+          "importance": 0.07234026239583423
+        },
+        {
+          "feature": "sex",
+          "label": "性别",
+          "importance": 0.07191616700024511
+        },
+        {
+          "feature": "chol",
+          "label": "血清胆固醇",
+          "importance": 0.07019785694575792
+        },
+        {
+          "feature": "trestbps",
+          "label": "静息血压",
+          "importance": 0.06381364327414195
+        },
+        {
+          "feature": "restecg",
+          "label": "静息心电图",
+          "importance": 0.023513622919058882
+        },
+        {
+          "feature": "fbs",
+          "label": "空腹血糖 > 120mg/dl",
+          "importance": 0.008368820096175213
+        }
+      ],
+      "calibration": {
+        "method": "sigmoid",
+        "test_brier_raw": 0.1498,
+        "test_brier_cal": 0.152,
+        "test_ece_raw": 0.1551,
+        "test_ece_cal": 0.111
+      },
+      "options": {
+        "missing_indicators": true,
+        "missing_augment": {
+          "enabled": false,
+          "cols": [],
+          "rate": 0.0
+        },
+        "feature_dropout": 0.1,
+        "calibration_method": "sigmoid"
+      },
+      "model_path": "C:\\Users\\pcx\\Documents\\deepseek-harness\\default-workspace\\chronic-risk\\outputs\\models\\heart_basic.joblib",
+      "accuracy_at_0.5": 0.7705
     }
   }
 }

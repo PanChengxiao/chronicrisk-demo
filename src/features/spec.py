@@ -107,14 +107,19 @@ class FeatureSpec:
         return pd.DataFrame([{n: rec[n] for n in self.names}], columns=self.names)
 
 
-def build_preprocessor(spec: FeatureSpec) -> ColumnTransformer:
-    """数值：中位数填补 + 标准化；类别：众数填补 + 独热。"""
+def build_preprocessor(spec: FeatureSpec, add_indicators: bool = False) -> ColumnTransformer:
+    """数值：中位数填补 + 标准化；类别：众数填补 + 独热。
+
+    add_indicators=True 时，SimpleImputer 会为每个有缺失的输入列追加一个
+    `missingindicator_<列名>` 的 0/1 列——外部中心 ca/thal 大量缺失时，
+    "缺失"本身就是一个有信息的信号，不能被众数悄悄抹掉。
+    """
     num_pipe = Pipeline([
-        ("impute", SimpleImputer(strategy="median")),
+        ("impute", SimpleImputer(strategy="median", add_indicator=add_indicators)),
         ("scale", StandardScaler()),
     ])
     cat_pipe = Pipeline([
-        ("impute", SimpleImputer(strategy="most_frequent")),
+        ("impute", SimpleImputer(strategy="most_frequent", add_indicator=add_indicators)),
         ("onehot", OneHotEncoder(handle_unknown="ignore", sparse_output=False)),
     ])
     return ColumnTransformer(

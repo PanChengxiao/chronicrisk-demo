@@ -12,7 +12,7 @@ n_jobs = -1
 
 # 候选模型；x 未安装时会自动跳过并在日志里说明
 [models]
-candidates = ["logistic", "random_forest", "xgboost"]
+candidates = ["logistic", "random_forest", "xgboost", "hist_gbdt"]
 select_metric = "roc_auc"     # 选主模型用的指标
 
 # ---------------- 病种一：心脏病 ----------------
@@ -25,6 +25,12 @@ positive_label = 1
 threshold_policy = "recall_first"   # recall_first | youden | fixed
 recall_floor = 0.85                 # recall_first 策略下要求的最低召回
 fixed_threshold = 0.50
+
+# R2：缺失指示列 + 训练期缺失增广（ca/thal 在外部中心大量缺失，训练集却一个不缺）
+missing_indicators = true
+missing_augment = { enabled = false, cols = ["ca", "thal"], rate = 0.8 }
+# R2b：全特征随机 dropout 10% —— 把"注意力"从单一捷径上打散（替代上一版的 ca/thal 80% 增广）
+feature_dropout = 0.1
 
 [[diseases.heart.features]]
 name = "age"
@@ -117,12 +123,12 @@ default = 2
 name = "ca"
 label = "主要血管数"
 kind = "cat"
-options = { "0" = "0 支", "1" = "1 支", "2" = "2 支", "3" = "3 支" }
+options = { "0" = "0 支", "1" = "1 支", "2" = "2 支", "3" = "3 支", "4" = "4 支" }
 default = 0
 
 [[diseases.heart.features]]
 name = "thal"
-label = "地中海贫血类型"
+label = "铊负荷试验结果"
 kind = "cat"
 options = { "0" = "未知", "1" = "正常", "2" = "固定缺损", "3" = "可逆缺损" }
 default = 2
@@ -209,3 +215,111 @@ unit = "岁"
 low = 18
 high = 100
 default = 33
+
+# ---------------- 全局：校准与评估 ----------------
+[calibration]
+method = "sigmoid"          # sigmoid(Platt) | isotonic | none
+
+[validation]
+bootstrap = 500
+
+# ---------------- 病种三：心脏病（基础版，去掉造影 ca / 核素 thal） ----------------
+[diseases.heart_basic]
+label = "心脏病（基础版·无造影）"
+dataset_kind = "heart"
+dataset = "data/raw/heart.csv"
+target = "target"
+positive_label = 1
+threshold_policy = "recall_first"
+recall_floor = 0.85
+fixed_threshold = 0.5
+missing_indicators = true
+missing_augment = { enabled = false, cols = [], rate = 0.0 }
+feature_dropout = 0.1
+
+[[diseases.heart_basic.features]]
+name = "age"
+label = "年龄"
+kind = "num"
+unit = "岁"
+low = 18
+high = 100
+default = 55
+
+[[diseases.heart_basic.features]]
+name = "sex"
+label = "性别"
+kind = "cat"
+default = 1
+options = { "0" = "女", "1" = "男" }
+
+[[diseases.heart_basic.features]]
+name = "cp"
+label = "胸痛类型"
+kind = "cat"
+default = 0
+options = { "0" = "典型心绞痛", "1" = "非典型心绞痛", "2" = "非心绞痛", "3" = "无症状" }
+
+[[diseases.heart_basic.features]]
+name = "trestbps"
+label = "静息血压"
+kind = "num"
+unit = "mmHg"
+low = 80
+high = 220
+default = 130
+
+[[diseases.heart_basic.features]]
+name = "chol"
+label = "血清胆固醇"
+kind = "num"
+unit = "mg/dl"
+low = 100
+high = 600
+default = 240
+
+[[diseases.heart_basic.features]]
+name = "fbs"
+label = "空腹血糖 > 120mg/dl"
+kind = "cat"
+default = 0
+options = { "0" = "否", "1" = "是" }
+
+[[diseases.heart_basic.features]]
+name = "restecg"
+label = "静息心电图"
+kind = "cat"
+default = 0
+options = { "0" = "正常", "1" = "ST-T 异常", "2" = "左室肥厚" }
+
+[[diseases.heart_basic.features]]
+name = "thalach"
+label = "最大心率"
+kind = "num"
+unit = "bpm"
+low = 60
+high = 220
+default = 150
+
+[[diseases.heart_basic.features]]
+name = "exang"
+label = "运动诱发心绞痛"
+kind = "cat"
+default = 0
+options = { "0" = "否", "1" = "是" }
+
+[[diseases.heart_basic.features]]
+name = "oldpeak"
+label = "ST 段压低"
+kind = "num"
+unit = "mm"
+low = 0.0
+high = 7.0
+default = 1.0
+
+[[diseases.heart_basic.features]]
+name = "slope"
+label = "ST 段斜率"
+kind = "cat"
+default = 2
+options = { "0" = "下斜", "1" = "平坦", "2" = "上斜" }

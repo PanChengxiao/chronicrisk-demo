@@ -84,6 +84,11 @@ def load_heart(path: str, spec: FeatureSpec, target: str = "target") -> Dataset:
         df[target] = 1 - df[target].astype(int)
         notes.append("检测到标注方向为 1=无病（Kaggle heart.csv 惯例），已翻转，统一为 1=患病")
 
+    n_before = len(df)
+    df = df.drop_duplicates()
+    if len(df) < n_before:
+        notes.append(f"去掉 {n_before - len(df)} 行完全重复的记录")
+
     y = df[target].astype(int)
     X = df[spec.names].astype(float)
     return Dataset(X=X, y=y, name="heart", source_file=str(path),

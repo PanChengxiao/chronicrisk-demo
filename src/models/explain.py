@@ -22,9 +22,12 @@ def expanded_names(preprocessor, spec: FeatureSpec) -> list[str]:
 
 
 def map_to_original(name: str, spec: FeatureSpec) -> str:
-    """把 'cp_2' 这类独热列映射回原始字段 'cp'。"""
+    """把 'cp_2' 这类独热列、'missingindicator_ca' 这类缺失指示列映射回原始字段。"""
     if name in spec.names:
         return name
+    if name.startswith("missingindicator_"):
+        base = name[len("missingindicator_"):]
+        return base if base in spec.names else name
     for cat in spec.categorical:
         if name.startswith(cat + "_"):
             return cat
@@ -47,7 +50,9 @@ def global_importance(clf, names_out: list[str], spec: FeatureSpec) -> pd.DataFr
 
     agg: dict[str, float] = {n: 0.0 for n in spec.names}
     for name, val in zip(names_out, raw):
-        agg[map_to_original(name, spec)] = agg.get(map_to_original(name, spec), 0.0) + float(val)
+        mapped = map_to_original(name, spec)
+        if mapped in agg:                       # 只汇总回原始字段，未知列跳过
+            agg[mapped] += float(val)
 
     total = sum(agg.values()) or 1.0
     rows = [

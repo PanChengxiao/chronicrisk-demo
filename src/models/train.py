@@ -31,7 +31,9 @@ from sklearn.pipeline import Pipeline
 from ..config import disease_keys, load_config
 from ..data.adapters import describe_dataset, load_dataset, quality_report
 from ..features.spec import build_preprocessor, spec_from_config
+from .calibrate import ProbabilityCalibrator
 from .explain import baseline_record, expanded_names, global_importance
+from .metrics import brier, classification_metrics, ece
 
 SCORING = {"roc_auc": "roc_auc", "accuracy": "accuracy", "precision": "precision",
            "recall": "recall", "f1": "f1"}
@@ -46,6 +48,15 @@ def build_estimator(name: str, seed: int, y):
         return RandomForestClassifier(n_estimators=400, min_samples_leaf=3,
                                       class_weight="balanced_subsample",
                                       random_state=seed, n_jobs=1)
+    if name == "hist_gbdt":
+        # sklearn 原生梯度提升：可配合缺失指示列，速度快、对小样本较稳
+        from sklearn.ensemble import HistGradientBoostingClassifier
+        return HistGradientBoostingClassifier(
+            max_iter=300, learning_rate=0.05, max_leaf_nodes=15,
+            min_samples_leaf=15, l2_regularization=1.0,
+            class_weight="balanced", early_stopping=False,
+            random_state=seed,
+        )
     if name == "xgboost":
         try:
             from xgboost import XGBClassifier
@@ -82,21 +93,21 @@ def pick_threshold(y_true, prob, policy: str, recall_floor: float, fixed: float)
 
 
 def evaluate(y_true, prob, threshold: float) -> dict:
-    pred = (prob >= threshold).astype(int)
-    cm = confusion_matrix(y_true, pred, labels=[0, 1])
-    tn, fp, fn, tp = (int(v) for v in cm.ravel())
-    return {
-        "roc_auc": round(float(roc_auc_score(y_true, prob)), 4),
-        "accuracy": round(float(accuracy_score(y_true, pred)), 4),
-        "precision": round(float(precision_score(y_true, pred, zero_division=0)), 4),
-        "recall": round(float(recall_score(y_true, pred, zero_division=0)), 4),
-        "f1": round(float(f1_score(y_true, pred, zero_division=0)), 4),
-        "threshold": round(float(threshold), 4),
-        "n": int(len(y_true)),
-        "n_pos": int(y_true.sum()),
-        "confusion": {"tn": tn, "fp": fp, "fn": fn, "tp": tp},
-        "missed_cases": fn,
-    }
+    """分类 + 校准指标（AUC / Recall / Brier / ECE）。"""
+    return classification_metrics(y_true, prob, threshold)
+
+
+def _mask_missing(X: pd.DataFrame, cols: list[str], rate: float, seed: int) -> pd.DataFrame:
+    """在训练集上随机把指定列置 NaN，模拟外部中心的高缺失（让填补器/模型见过缺失）。"""
+    if rate <= 0 or not cols:
+        return X
+    rng = np.random.default_rng(seed)
+    out = X.copy()
+    for c in cols:
+        if c in out.columns:
+            m = rng.random(len(out)) < rate
+            out.loc[m, c] = np.nan
+    return out
 
 
 # ---------------------------------------------------------------- 纯计算：训练一个病种
@@ -117,6 +128,22 @@ def fit_disease(key: str, cfg: dict, verbose: bool = True) -> tuple[dict, dict]:
     X_tr, X_val, y_tr, y_val = train_test_split(
         X_trv, y_trv, test_size=val_ratio, stratify=y_trv, random_state=seed)
 
+    # R2：缺失指示列 + 训练期缺失增广（只作用于训练集，验证/测试保持“干净”）
+    add_indicators = bool(dcfg.get("missing_indicators", False))
+    mask_cfg = dcfg.get("missing_augment") or {}
+    if mask_cfg.get("enabled"):
+        X_tr = _mask_missing(X_tr, list(mask_cfg.get("cols", [])),
+                             float(mask_cfg.get("rate", 0.35)), seed + 7)
+        log(f"  → 训练集缺失增广：{mask_cfg.get('cols')} @ {mask_cfg.get('rate')}")
+    if add_indicators:
+        log("  → 启用缺失指示列（missingindicator_*）")
+
+    # R2b：全特征随机 dropout（每次随机 mask 少量特征）—— 防止模型把"注意力"压在单一捷径上
+    fd = float(dcfg.get("feature_dropout", 0) or 0)
+    if fd > 0:
+        X_tr = _mask_missing(X_tr, list(X_tr.columns), fd, seed + 7)
+        log(f"  → 特征 dropout：全特征 @ {fd}")
+
     skf = StratifiedKFold(n_splits=int(cfg["project"]["cv_folds"]), shuffle=True, random_state=seed)
     candidates: dict[str, dict] = {}
     fitted: dict[str, Pipeline] = {}
@@ -126,7 +153,7 @@ def fit_disease(key: str, cfg: dict, verbose: bool = True) -> tuple[dict, dict]:
         if est is None:
             log(f"  - {name}: 未安装，跳过（pip install xgboost 可启用）")
             continue
-        pipe = Pipeline([("prep", build_preprocessor(spec)), ("clf", est)])
+        pipe = Pipeline([("prep", build_preprocessor(spec, add_indicators=add_indicators)), ("clf", est)])
         scores = cross_validate(pipe, X_tr, y_tr, cv=skf, scoring=SCORING,
                                 n_jobs=int(cfg["project"]["n_jobs"]), error_score="raise")
         candidates[name] = {
@@ -146,7 +173,14 @@ def fit_disease(key: str, cfg: dict, verbose: bool = True) -> tuple[dict, dict]:
     selected = max(candidates, key=lambda k: candidates[k][metric]["mean"])
     log(f"  → 主模型：{selected}（CV {metric} 最高）")
 
-    prob_val = fitted[selected].predict_proba(X_val)[:, 1]
+    # R1：先在验证集上拟合概率校准器，之后所有阈值/指标都在“校准后概率”上算
+    prob_val_raw = fitted[selected].predict_proba(X_val)[:, 1]
+    calib_method = cfg.get("calibration", {}).get("method", "sigmoid")
+    calibrator = ProbabilityCalibrator(calib_method).fit(prob_val_raw, y_val.values)
+    prob_val = calibrator.transform(prob_val_raw)
+    log(f"  → 概率校准：{calib_method}；验证集 Brier {brier(y_val.values, prob_val_raw):.3f} → "
+        f"{brier(y_val.values, prob_val):.3f}")
+
     thr, thr_note = pick_threshold(
         y_val.values, prob_val,
         dcfg.get("threshold_policy", "recall_first"),
@@ -155,16 +189,25 @@ def fit_disease(key: str, cfg: dict, verbose: bool = True) -> tuple[dict, dict]:
     )
     val_metrics = evaluate(y_val.values, prob_val, thr)
     log(f"  → 阈值 {thr:.3f}（{thr_note}）；验证集 Recall {val_metrics['recall']:.3f} / "
-        f"AUC {val_metrics['roc_auc']:.3f}")
+        f"AUC {val_metrics['roc_auc']:.3f} / ECE {val_metrics['ece']:.3f}")
 
     # 阈值定好后，用 train+val 重新拟合，测试集只评一次
-    final = Pipeline([("prep", build_preprocessor(spec)),
+    final = Pipeline([("prep", build_preprocessor(spec, add_indicators=add_indicators)),
                       ("clf", build_estimator(selected, seed, y_trv))])
     final.fit(pd.concat([X_tr, X_val]), pd.concat([y_tr, y_val]))
-    prob_test = final.predict_proba(X_test)[:, 1]
+    prob_test_raw = final.predict_proba(X_test)[:, 1]
+    prob_test = calibrator.transform(prob_test_raw)
     test_metrics = evaluate(y_test.values, prob_test, thr)
+    calibration_metrics = {
+        "method": calib_method,
+        "test_brier_raw": brier(y_test.values, prob_test_raw),
+        "test_brier_cal": brier(y_test.values, prob_test),
+        "test_ece_raw": ece(y_test.values, prob_test_raw),
+        "test_ece_cal": ece(y_test.values, prob_test),
+    }
     log(f"  → 测试集：AUC {test_metrics['roc_auc']:.3f} | Recall {test_metrics['recall']:.3f} | "
-        f"Precision {test_metrics['precision']:.3f} | 漏诊 {test_metrics['missed_cases']} 例")
+        f"Precision {test_metrics['precision']:.3f} | Brier {test_metrics['brier']:.3f} | "
+        f"漏诊 {test_metrics['missed_cases']} 例")
 
     prep = final.named_steps["prep"]
     clf = final.named_steps["clf"]
@@ -174,7 +217,7 @@ def fit_disease(key: str, cfg: dict, verbose: bool = True) -> tuple[dict, dict]:
         f"（通道：{imp.attrs.get('channel')}）")
 
     bundle = {
-        "version": "1.0.0",
+        "version": "2.0.0",
         "disease": key,
         "label": dcfg["label"],
         "trained_at": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
@@ -183,17 +226,28 @@ def fit_disease(key: str, cfg: dict, verbose: bool = True) -> tuple[dict, dict]:
         "threshold_note": thr_note,
         "preprocess": prep,
         "model": clf,
+        "calibrator": calibrator,
         "spec": [f.__dict__ for f in spec.features],
         "baselines": baseline_record(X_trv, spec).to_dict(orient="records")[0],
         "feature_names_out": names_out,
         "importance": imp.drop(columns=["share"]).to_dict(orient="records"),
         "importance_channel": imp.attrs.get("channel"),
-        "metrics": {"cv": candidates, "validation": val_metrics, "test": test_metrics},
+        "metrics": {"cv": candidates, "validation": val_metrics, "test": test_metrics,
+                    "calibration": calibration_metrics},
         "dataset": describe_dataset(ds),
         "split": {"train": int(len(y_tr)), "val": int(len(y_val)), "test": int(len(y_test)),
                   "seed": seed},
+        "options": {"missing_indicators": add_indicators, "missing_augment": mask_cfg,
+                    "feature_dropout": float(dcfg.get("feature_dropout", 0) or 0),
+                    "calibration_method": calib_method},
+        # 验证/测试的逐样本概率，供决策曲线、阈值敏感性分析脚本复用（体积很小）
+        "eval": {"val_y": [int(v) for v in y_val.values],
+                 "val_prob": [round(float(v), 6) for v in prob_val],
+                 "test_y": [int(v) for v in y_test.values],
+                 "test_prob": [round(float(v), 6) for v in prob_test]},
     }
-    extras = {"y_test": y_test.values, "prob_test": prob_test, "importance_df": imp}
+    extras = {"y_test": y_test.values, "prob_test": prob_test, "prob_test_raw": prob_test_raw,
+              "importance_df": imp}
     return bundle, extras
 
 
@@ -244,6 +298,8 @@ def summarize(key: str, bundle: dict) -> dict:
         "test": t,
         "importance_channel": bundle.get("importance_channel"),
         "importance": bundle["importance"],
+        "calibration": bundle["metrics"].get("calibration"),
+        "options": bundle.get("options", {}),
         "model_path": None,
     }
 

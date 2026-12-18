@@ -1,0 +1,16 @@
+Dataset Overview:
+This dataset contains clinical and physiological information related to Type-2 Diabetes assessment.
+Each record represents an individual patient’s demographic and medical measurements collected from clinical or hospital records.
+
+Variable Descriptions
+No.	Variable Name	                                  Description	                                             Unit / Type
+1	No. of Pregnancy	        Number of times the patient has been pregnant.	                                Count
+2	Age	                        Age of the patient at the time of data collection.	                        Years
+3	BMI	                        Body Mass Index calculated as weight (kg) / height² (m²).	                kg/m²
+4	BP (Systolic)	                Systolic blood pressure measured during the cardiac cycle.	                mmHg
+5	BP (Diastolic)	                Diastolic blood pressure measured between heartbeats.	                        mmHg
+6	DiabetesPedigreeFunction	A function representing genetic or family history likelihood of diabetes.	Unitless (Index)
+7	Insulin	                        Serum insulin concentration measured during fasting.	                        µU/mL
+8	Skin Thickness (mm)	        Triceps skinfold thickness as a measure of body fat.	                        Millimeters (mm)
+9	Type-2 Diabetic	                Binary indicator showing diabetes status (1 = Diabetic, 0 = Non-Diabetic).	Categorical (0/1)
+10	Glucose	                        Plasma glucose concentration measured during an oral glucose tolerance test.	mg/dL
